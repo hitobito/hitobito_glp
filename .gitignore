@@ -26,6 +26,7 @@ rubocop-results.xml
 .DS_store
 *.swp
 .ruby-version
+.tool-versions
 tags
 .env
 .pry_history
