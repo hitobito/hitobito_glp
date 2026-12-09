@@ -1,0 +1,28 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "Mass Assignment",
+      "warning_code": 105,
+      "fingerprint": "7f410fc57f8893d27179b169f40aa905fb578ca003ddcf44f3885e2d061bc6ba",
+      "check_name": "PermitAttributes",
+      "message": "Potentially dangerous key allowed for mass assignment",
+      "file": "app/controllers/externally_submitted_people_controller.rb",
+      "line": 93,
+      "link": "https://brakemanscanner.org/docs/warning_types/mass_assignment/",
+      "code": "params.require(:externally_submitted_person).permit(:email, :zip_code, :role, :first_name, :last_name, :address, :house_number, :town, :phone_number, :gender, :birthday, :preferred_language, :terms_and_conditions)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "ExternallySubmittedPeopleController",
+        "method": "model_params"
+      },
+      "user_input": ":role",
+      "confidence": "Medium",
+      "cwe_id": [
+        915
+      ],
+      "note": "role is removed from the attributes before assignment, it is only read for the sorting hat."
+    }
+  ],
+  "brakeman_version": "8.1.1"
+}
