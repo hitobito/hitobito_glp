@@ -16,10 +16,10 @@
 
   /* Form Information */
 
-  var ROLE = "<%= @role %>";
+  var ROLE = <%= @role.to_json.html_safe %>;
   var FORM_SELECTOR = "#hitobito-external-form";
   var MESSAGE_SELECTOR = "#hitobito-external-form-message";
-  var FORM_CONTENT = "<%= @form.gsub("\n", "\\\n").html_safe %>";
+  var FORM_CONTENT = <%= @form.delete("\n").to_json.html_safe %>;
   var RAILS_MODEL = "externally_submitted_person";
 
   /* Main logic */

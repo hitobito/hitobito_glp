@@ -107,7 +107,7 @@ class ExternalFormsController < ApplicationController
                     target: "_blank", rel: "noopener"
                   ).tr('"', "'").html_safe)} *
               </label>
-              <input type='hidden' name='externally_submitted_person[role]' value='#{role}'/>
+              <input type='hidden' name='externally_submitted_person[role]' value='#{ERB::Util.html_escape(role)}'/>
               <input type='hidden' name='externally_submitted_person[preferred_language]' value='#{@language}'/>
               <div class='g-recaptcha' required='required' data-sitekey='#{Settings.glp.recaptcha.key}' data-size='compact'></div>
               <div class='button-wrapper'>
