@@ -35,6 +35,7 @@ body.is-logged-out .container-fluid {
 }
 
 .new_person {
+  // stylelint-disable-next-line no-duplicate-selectors
   label {
     width: 120px;
   }
