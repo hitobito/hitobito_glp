@@ -12,6 +12,7 @@ class ExternalFormsController < ApplicationController
   end
 
   def test
+    allow_recaptcha_scripts
     @language = language
     @role = params.fetch(:role, "mitglied")
     render "test", layout: false
@@ -27,6 +28,12 @@ class ExternalFormsController < ApplicationController
   end
 
   private
+
+  def allow_recaptcha_scripts
+    policy = request.content_security_policy
+    policy.script_src(*policy.script_src, "https://www.google.com/recaptcha/", "https://www.gstatic.com/recaptcha/")
+    request.content_security_policy = policy
+  end
 
   def language
     @language ||= begin
