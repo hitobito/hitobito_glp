@@ -42,7 +42,7 @@
   <%= action_button 'Test', external_forms_test_url, nil, id: 'test_button' %>
 </div>
 
-<script>
+<%= javascript_tag do %>
   function openTestWindow(url) {
     var role = $("#ext_form_role").val();
     var language = $("#ext_form_language").val();
@@ -73,4 +73,4 @@
     )
   }
   $(document).on("turbo:load", external_forms_index)
-</script>
+<% end %>
