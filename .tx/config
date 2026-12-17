@@ -1,12 +1,12 @@
 [main]
 host = https://www.transifex.com
 
-[o:hitobito:p:hitobito_glp:r:models-glp]
+[o:hitobito:p:hitobito_glp:r:9c247376a6d0751ca72ad690074c9bc9]
 file_filter = config/locales/models.glp.<lang>.yml
 source_file = config/locales/models.glp.de.yml
 source_lang = de
 
-[o:hitobito:p:hitobito_glp:r:view-glp]
+[o:hitobito:p:hitobito_glp:r:a213e9f8d46cedc5a5fe4feab5198723]
 file_filter = config/locales/view.glp.<lang>.yml
 source_file = config/locales/view.glp.de.yml
 source_lang = de
