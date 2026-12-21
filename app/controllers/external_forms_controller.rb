@@ -83,7 +83,7 @@ class ExternalFormsController < ApplicationController
           pattern: birthday_pattern,
           max: Time.zone.today),
         "</div>",
-        ["<a role='button' href='javascript:void(0)'",
+        ["<a role='button' href='#'",
           "id='sympathisant-fields-collapse-toggle'",
           "data-show-more='#{t("external_form_js.show_more")}'",
           "data-show-less='#{t("external_form_js.show_less")}'>",

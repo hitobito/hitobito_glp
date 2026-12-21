@@ -51,7 +51,8 @@
     var toggle = document.getElementById("sympathisant-fields-collapse-toggle");
     if(!fields) return;
 
-    toggle.addEventListener("click", function() {
+    toggle.addEventListener("click", function(event) {
+      event.preventDefault();
       this.classList.toggle("active");
       if (this.className !== "active"){
         fields.style.maxHeight = '0';
@@ -68,7 +69,7 @@
   function errorMessageForResponse(status, response){
     try {
       errorResponse = JSON.parse(response).error;
-      return errorResponse || s("submit_error")
+      return errorResponse || s("submit_error")
     } catch (e) {
       return s("submit_error")
     }
@@ -181,7 +182,7 @@
     xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
     xhr.onreadystatechange = function(){
       if (xhr.readyState === 4) {
-        if (xhr.status === 200 || xhr.status === 304) {
+        if (xhr.status === 200 || xhr.status === 304) {
           onSuccess(xhr.status, xhr.responseText);
         } else {
           onError(xhr.status, xhr.responseText);
